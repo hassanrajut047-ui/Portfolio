@@ -39,12 +39,19 @@ body {
     background-color: var(--bg-dark);
     color: var(--text-body);
     line-height: 1.6;
+    padding-top: 80px; /* Prevents fixed navbar from cutting off the top section content */
+}
+
+/* Base spacing for main background layout blocks */
+section {
+    padding: 100px 0; /* Gives rich, uniform spacing above and below every section */
 }
 
 .container {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 80px 20px;
+    padding: 0 1.5rem; /* Prevents text from hitting screen edges on mobile */
 }
 
 h1, h2, h3 {
@@ -53,7 +60,7 @@ h1, h2, h3 {
 
 h2 {
     font-size: 2.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem; /* Creates a clean gap between section header and content */
     position: relative;
     display: inline-block;
 }
@@ -80,7 +87,7 @@ h2::after {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
+    padding: 1.5rem 2rem;
     background-color: var(--bg-nav);
     backdrop-filter: blur(10px);
     position: fixed;
@@ -88,6 +95,8 @@ h2::after {
     width: 100%;
     z-index: 100;
     border-bottom: 1px solid var(--border-line);
+    flex-wrap: wrap; /* Allows menu to wrap elegantly if items grow */
+    gap: 1rem;
 }
 
 .navbar .logo {
@@ -98,6 +107,12 @@ h2::after {
 
 .navbar .logo span {
     color: var(--accent-cyan);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
 }
 
 .navbar nav a {
@@ -156,14 +171,13 @@ h2::after {
    5. HERO SECTION
    ========================================= */
 .hero {
-    height: 100vh;
+    height: calc(100vh - 80px); /* Adjusted to match body offset */
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 0 20px;
-    /* Uses a hardcoded rgba for the gradient fade effect */
-    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%);
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
 }
 
 .hero-content h1 {
@@ -199,6 +213,7 @@ h2::after {
 .lead {
     font-size: 1.2rem;
     max-width: 800px;
+    line-height: 1.8;
 }
 
 /* =========================================
@@ -206,8 +221,9 @@ h2::after {
    ========================================= */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 1.5rem;
+    width: 100%;
     margin-top: 20px;
 }
 
@@ -233,8 +249,9 @@ h2::after {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 1.5rem;
+    width: 100%;
 }
 
 .project-card {
@@ -245,10 +262,6 @@ h2::after {
     display: flex;
     flex-direction: column;
     transition: transform 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
 }
 
 .project-card .tag {
@@ -333,7 +346,6 @@ h2::after {
     color: var(--accent-cyan);
 }
 
-/* Make your certification names stand out */
 .timeline-content ul li strong {
     color: var(--accent-cyan);
     font-weight: 600;
@@ -344,6 +356,7 @@ h2::after {
    ========================================= */
 .contact {
     text-align: center;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
 }
 
 .contact p {
@@ -359,51 +372,36 @@ footer {
 }
 
 /* ==========================================
-   Base Responsive Configurations (style.css)
+   11. ANIMATIONS, HOVERS & INTERACTIONS
    ========================================== */
-
-/* 1. Ensure a flexible container width across all viewports */
-.container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 1.5rem; /* Prevents text from hitting screen edges on mobile */
+.project-card, .skill-card {
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* 2. Responsive Navigation Bar layout */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 2rem;
-    flex-wrap: wrap; /* Allows menu to wrap elegantly if items grow */
-    gap: 1rem;
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.05);
+    border-color: #38bdf8;
 }
 
-.navbar nav {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #4ade80;
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
 }
-
-/* 3. Modern CSS Grid auto-scaling for Cards */
-.projects-grid, .skills-grid {
-    display: grid;
-    /* Automatically calculates column count based on available space */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-    gap: 1.5rem;
-    width: 100%;
-}
-
 
 /* ==========================================
-   Media Queries for Smaller Viewports
+   12. MEDIA QUERIES FOR RESPONSIVENESS
    ========================================== */
 
 /* --- Tablet Devices (max-width: 768px) --- */
 @media screen and (max-width: 768px) {
+    section {
+        padding: 60px 0; /* Balanced structural padding spaces for tablets */
+    }
+
     .hero h1 {
-        font-size: 2.2rem; /* Scaled down header for tablet sizes */
+        font-size: 2.2rem;
     }
     
     .hero h2 {
@@ -412,13 +410,13 @@ footer {
 
     .timeline-item {
         display: flex;
-        flex-direction: column; /* Stacks dates vertically above content */
+        flex-direction: column; 
         gap: 0.5rem;
         margin-bottom: 2rem;
     }
 
     .hero-cta, .contact-buttons {
-        flex-direction: column; /* Stacks action buttons on narrower layouts */
+        flex-direction: column; 
         width: 100%;
         max-width: 320px;
         margin-left: auto;
@@ -427,14 +425,23 @@ footer {
 
     .btn-primary, .btn-outline, .btn-secondary {
         text-align: center;
-        width: 100%; /* Makes touch targets finger-friendly */
+        width: 100%; 
     }
 }
 
 /* --- Mobile Devices (max-width: 480px) --- */
 @media screen and (max-width: 480px) {
+    body {
+        font-size: 15px; 
+        padding-top: 110px; /* Adjust layout offset for double-stacked mobile header */
+    }
+
+    section {
+        padding: 45px 0; /* Compact design spacing rules for smartphones */
+    }
+
     .navbar {
-        flex-direction: column; /* Puts the Logo on top and links underneath */
+        flex-direction: column; 
         text-align: center;
         padding: 1rem;
     }
@@ -446,45 +453,10 @@ footer {
     }
 
     .hero h1 {
-        font-size: 1.8rem; /* Ultra-compact headline for standard phones */
+        font-size: 1.8rem; 
     }
 
     .hero h2 {
         font-size: 1.2rem;
     }
-
-    body {
-        font-size: 15px; /* Sightly optimized baseline font size */
-    }
-    
-    section {
-        padding: 3rem 0; /* Balanced structural padding spaces */
-    }
-}
-/* Smooth Navigation Scroll Behavior */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Polished Hover Glows for Professional Cards */
-.project-card, .skill-card, .pipeline-card {
-    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.05);
-    border-color: #38bdf8;
-}
-
-/* Subtle Linear Gradient Accents for CTA areas */
-.hero, .contact {
-    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-}
-
-/* Input Focus States (In case you choose to embed a direct contact form panel) */
-input:focus, textarea:focus {
-    outline: none;
-    border-color: #4ade80;
-    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
 }
