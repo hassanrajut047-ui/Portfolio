@@ -461,3 +461,30 @@ footer {
         padding: 3rem 0; /* Balanced structural padding spaces */
     }
 }
+/* Smooth Navigation Scroll Behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Polished Hover Glows for Professional Cards */
+.project-card, .skill-card, .pipeline-card {
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.05);
+    border-color: #38bdf8;
+}
+
+/* Subtle Linear Gradient Accents for CTA areas */
+.hero, .contact {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Input Focus States (In case you choose to embed a direct contact form panel) */
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #4ade80;
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
+}
